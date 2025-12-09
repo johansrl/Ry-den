@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonios - {{ ryuden }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/testimonios.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">{{ ryuden }}</h1>
+        <p class="tagline">Lo que dicen nuestros clientes</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('index') }}">Inicio</a></li>
+            <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+            <li><a href="{{ url_for('menu') }}">Menú</a></li>
+            <li><a href="{{ url_for('testimonios') }}">Testimonios</a></li>
+            <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+            <li><a href="{{ url_for('tienda') }}">Ordenar</a></li>
+            {% if session.username %}
+                <li><a href="{{ url_for('carrito') }}" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Carrito
+                </a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    
+    <section class="testimonials-main">
+        <h2 class="section-title">Opiniones de Nuestros Clientes</h2>
+        <p class="section-subtitle">La satisfacción de nuestros clientes es nuestra mejor recompensa</p>
+        
+        <div class="testimonial-container">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="testimonial-date">15 Ene 2025</span>
+                </div>
+                <p class="testimonial-text">"Increíble descubrimiento. La hamburguesa de trufa es simplemente espectacular. Comida rápida con calidad de restaurante. El servicio fue excelente y la atención al detalle impresionante."</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Laura M." class="author-avatar">
+                    <div class="author-info">
+                        <h4>Laura Martínez</h4>
+                        <p>Cliente frecuente</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="testimonial-date">10 Ene 2025</span>
+                </div>
+                <p class="testimonial-text">"El mejor wrap que he probado en mi vida. Los ingredientes son frescos y las combinaciones de sabores son perfectas. Siempre que visito la ciudad, {{ ryuden }} es una parada obligatoria."</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Carlos P." class="author-avatar">
+                    <div class="author-info">
+                        <h4>Carlos Pérez</h4>
+                        <p>Viajero de negocios</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="testimonial-date">5 Ene 2025</span>
+                </div>
+                <p class="testimonial-text">"Vengo cada semana por el Bowl Azteca. Saludable, delicioso y abundante. {{ ryuden }} ha revolucionado mi concepto de comida rápida. ¡100% recomendado para quienes buscan calidad y sabor!"</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Elena R." class="author-avatar">
+                    <div class="author-info">
+                        <h4>Elena Rodríguez</h4>
+                        <p>Nutricionista</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="testimonial-date">28 Dic 2024</span>
+                </div>
+                <p class="testimonial-text">"Excelente atención y comida deliciosa. Las croquetas gourmet son una obra de arte. He celebrado varios eventos aquí y siempre superan las expectativas. Un lugar que vale la pena visitar."</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Miguel A." class="author-avatar">
+                    <div class="author-info">
+                        <h4>Miguel Ángel</h4>
+                        <p>Organizador de eventos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="testimonial-date">20 Dic 2024</span>
+                </div>
+                <p class="testimonial-text">"Como vegana, a veces es difícil encontrar opciones de calidad. En {{ ryuden }} tienen opciones increíbles. El Wrap Green Power es mi favorito. ¡Gracias por pensar en todos!"</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ana L." class="author-avatar">
+                    <div class="author-info">
+                        <h4>Ana Lucía</h4>
+                        <p>Cliente vegana</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="testimonial-date">15 Dic 2024</span>
+                </div>
+                <p class="testimonial-text">"La mejor comida rápida gourmet que he probado. Cada visita es una experiencia. El personal es amable, el ambiente acogedor y la comida siempre excepcional. Mi lugar favorito en la ciudad."</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Javier M." class="author-avatar">
+                    <div class="author-info">
+                        <h4>Javier Moreno</h4>
+                        <p>Crítico gastronómico</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="add-testimonial">
+        <h2 class="section-title">Comparte tu Experiencia</h2>
+        <p>Nos encantaría conocer tu opinión sobre {{ ryuden }}</p>
+        
+        <div class="testimonial-form">
+            <form id="newTestimonialForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user-name">Tu Nombre *</label>
+                        <input type="text" id="user-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-email">Tu Email</label>
+                        <input type="email" id="user-email" name="email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tu Calificación *</label>
+                    <div class="rating-input">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                        <input type="hidden" id="rating" name="rating" value="5" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-testimonial">Tu Testimonio *</label>
+                    <textarea id="user-testimonial" name="testimonial" rows="4" required placeholder="Cuéntanos sobre tu experiencia en {{ nombre_restaurante }}..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-paper-plane"></i> Enviar Testimonio
+                </button>
+            </form>
+        </div>
+    </section>
+    
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <i class="fas fa-users"></i>
+                <h3>5,000+</h3>
+                <p>Clientes Satisfechos</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-utensils"></i>
+                <h3>50,000+</h3>
+                <p>Platos Servidos</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-star"></i>
+                <h3>4.8/5</h3>
+                <p>Calificación Promedio</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-award"></i>
+                <h3>3</h3>
+                <p>Premios Gastronómicos</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="logo">{{ ryuden }}</div>
+            <div class="footer-quote">
+                <p>"La verdadera prueba de nuestra calidad está en la satisfacción de nuestros clientes"</p>
+            </div>
+            <div class="social-icons">
+                <a href="https://api.whatsapp.com/send?phone=573209405229"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p class="copyright">© 2025 {{ ryuden }}. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de calificación con estrellas
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('click', function() {
+                const value = this.dataset.value;
+                document.getElementById('rating').value = value;
+                
+                // Actualizar visualización de estrellas
+                document.querySelectorAll('.star').forEach(s => {
+                    if (s.dataset.value <= value) {
+                        s.classList.add('selected');
+                    } else {
+                        s.classList.remove('selected');
+                    }
+                });
+            });
+        });
+        
+        // Manejo del formulario de testimonio
+        document.getElementById('newTestimonialForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por compartir tu experiencia! Tu testimonio será revisado antes de publicarse.');
+            this.reset();
+            
+            // Resetear estrellas
+            document.querySelectorAll('.star').forEach(star => {
+                star.classList.remove('selected');
+            });
+            document.querySelectorAll('.star')[4].classList.add('selected');
+            document.getElementById('rating').value = '5';
+        });
+    </script>
+</body>
+</html>

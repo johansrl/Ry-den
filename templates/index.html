@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ryuden }} - Comida Rápida con Estilo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stylus.css') }}">
+</head>
+<body>
+    <header id="inicio">
+        <h1 class="logo">{{ ryuden }}</h1>
+        <p class="tagline">Comida Rápida con un Toque Gourmet</p>
+        <a href="{{ url_for('menu') }}" class="btn">Ver Menú</a>
+        
+        {% if session.username %}
+            <div class="user-info">
+                <span>Hola, {{ session.nombre_completo or session.username }}</span>
+                <a href="{{ url_for('carrito') }}" class="btn">Carrito</a>
+                {% if session.es_admin %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn">Admin</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn">Salir</a>
+            </div>
+        {% else %}
+            <div class="auth-buttons">
+                <a href="{{ url_for('login') }}" class="btn">Iniciar Sesión</a>
+                <a href="{{ url_for('register') }}" class="btn">Registrarse</a>
+            </div>
+        {% endif %}
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('index') }}">Inicio</a></li>
+            <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+            <li><a href="{{ url_for('menu') }}">Menú</a></li>
+            <li><a href="{{ url_for('testimonios') }}">Testimonios</a></li>
+            <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+            <li><a href="{{ url_for('tienda') }}">Ordenar</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Resto del contenido igual que antes... -->
+    
+    <footer>
+        <div class="logo">{{ ryuden }}</div>
+        <p class="copyright">© 2025 {{ ryuden }}. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

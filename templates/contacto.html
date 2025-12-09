@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - {{ ryuden }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/contacto.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">{{ nombre_restaurante }}</h1>
+        <p class="tagline">Contáctanos</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('index') }}">Inicio</a></li>
+            <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+            <li><a href="{{ url_for('menu') }}">Menú</a></li>
+            <li><a href="{{ url_for('testimonios') }}">Testimonios</a></li>
+            <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+            <li><a href="{{ url_for('tienda') }}">Ordenar</a></li>
+            {% if session.username %}
+                <li><a href="{{ url_for('carrito') }}" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Carrito
+                </a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    
+    <section class="contact">
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Información de Contacto</h3>
+                
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-text">
+                        <h4>Dirección</h4>
+                        <p>Bogotá/Villa del Río<br>Calle 57 B sur #66-64</p>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-text">
+                        <h4>Teléfono</h4>
+                        <p>+57 320-940-52-29<br>(Pedidos y reservas)</p>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-text">
+                        <h4>Email</h4>
+                        <p>info@{{ ryuden|lower }}.com<br>{{ ryuden|lower }}@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-text">
+                        <h4>Horario</h4>
+                        <p>Lunes a Jueves: 11:00 - 22:00</p>
+                        <p>Viernes y Sábado: 11:00 - 23:00</p>
+                        <p>Domingo: 12:00 - 21:00</p>
+                    </div>
+                </div>
+                
+                <div class="social-contact">
+                    <h4>Síguenos en:</h4>
+                    <div class="social-links">
+                        <a href="https://api.whatsapp.com/send?phone=573209405229" class="social-btn whatsapp">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="#" class="social-btn instagram">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="#" class="social-btn facebook">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>Envíanos un Mensaje</h3>
+                <form action="#" method="POST" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo *</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" name="phone" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Asunto *</label>
+                        <select id="subject" name="subject" class="form-control" required>
+                            <option value="">Selecciona un asunto</option>
+                            <option value="reserva">Reserva de mesa</option>
+                            <option value="pedido">Consulta sobre pedido</option>
+                            <option value="evento">Organización de eventos</option>
+                            <option value="empleo">Oportunidades de empleo</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje *</label>
+                        <textarea id="message" name="message" class="form-control" rows="5" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+            
+            <div class="map-container">
+                <h3>Encuéntranos</h3>
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.9670779514036!2d-74.16048462404376!3d4.599919895374767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9fb136cc2659%3A0xa3620c1a79a7f3b8!2sManolos%20Gourmet!5e0!3m2!1ses!2sco!4v1743896361566!5m2!1ses!2sco" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="map-info">
+                    <p><i class="fas fa-car"></i> <strong>Estacionamiento:</strong> Disponible frente al local</p>
+                    <p><i class="fas fa-wheelchair"></i> <strong>Accesibilidad:</strong> Acceso para personas con movilidad reducida</p>
+                    <p><i class="fas fa-utensils"></i> <strong>Servicios:</strong> Comer aquí, Para llevar, Delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="faq-section">
+        <h2 class="section-title">Preguntas Frecuentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> ¿Hacen entregas a domicilio?</h3>
+                <p>Sí, realizamos entregas en un radio de 5km alrededor de nuestro local. El tiempo de entrega promedio es de 30-45 minutos.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> ¿Aceptan reservas?</h3>
+                <p>Sí, aceptamos reservas para grupos de 6 personas o más. Para reservas menores, el servicio es por orden de llegada.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> ¿Tienen opciones vegetarianas/veganas?</h3>
+                <p>Sí, contamos con varias opciones vegetarianas y veganas en nuestro menú. Consulta nuestra sección de menú para más detalles.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> ¿Aceptan tarjetas de crédito?</h3>
+                <p>Sí, aceptamos todas las tarjetas de crédito y débito principales, así como pagos en efectivo y transferencias bancarias.</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="logo">{{ ryuden }}</div>
+            <div class="footer-contact">
+                <p><i class="fas fa-phone"></i> +57 320-940-52-29</p>
+                <p><i class="fas fa-envelope"></i> info@{{ nombre_restaurante|lower }}.com</p>
+            </div>
+            <div class="social-icons">
+                <a href="https://api.whatsapp.com/send?phone=573209405229"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p class="copyright">© 2025 {{ ryuden }}. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Manejo del formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aquí iría la lógica para enviar el formulario
+            alert('Gracias por tu mensaje. Te contactaremos pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - {{ ryuden }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/carrito.css') }}">
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <aside>
+            <header>
+                <h1 class="logo">{{ nombre_restaurante }}</h1>
+            </header>
+            <nav>
+                <ul>
+                    <li>
+                        <a class="boton-menu boton-volver" href="{{ url_for('index') }}">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                    </li>
+                    <li>
+                        <button id="todos" class="boton-menu boton-categoria active">
+                            <i class="bi bi-grid-fill"></i> Todos los productos
+                        </button>
+                    </li>
+                    <li>
+                        <button id="entrantes" class="boton-menu boton-categoria">
+                            <i class="bi bi-egg-fried"></i> Entrantes
+                        </button>
+                    </li>
+                    <li>
+                        <button id="hamburguesas" class="boton-menu boton-categoria">
+                            <i class="bi bi-burger"></i> Hamburguesas
+                        </button>
+                    </li>
+                    <li>
+                        <button id="bowls_y_wraps" class="boton-menu boton-categoria">
+                            <i class="bi bi-basket"></i> Bowls y Wraps
+                        </button>
+                    </li>
+                    <li>
+                        <button id="acompanamientos" class="boton-menu boton-categoria">
+                            <i class="bi bi-pot"></i> Acompañamientos
+                        </button>
+                    </li>
+                    <li>
+                        <button id="postres" class="boton-menu boton-categoria">
+                            <i class="bi bi-cake2"></i> Postres
+                        </button>
+                    </li>
+                    <li>
+                        <a class="boton-menu boton-carrito" href="{{ url_for('carrito') }}">
+                            <i class="bi bi-cart-fill"></i> Carrito <span id="numerito" class="numerito">{{ carrito_cantidad or 0 }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <footer>
+                <p class="texto-footer">© 2025 {{ ryuden }}</p>
+            </footer>
+        </aside>
+        
+        <main>
+            <h2 class="titulo-principal" id="titulo-principal">Todos los productos</h2>
+            <div id="contenedor-productos" class="contenedor-productos">
+                <!-- Los productos se cargan dinámicamente con JavaScript -->
+                <div class="loading">
+                    <p>Cargando productos...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/carrito.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    <script>
+        // Cargar productos al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar botones de categoría
+            const botonesCategorias = document.querySelectorAll('.boton-categoria');
+            botonesCategorias.forEach(boton => {
+                if (!boton.classList.contains('boton-carrito')) {
+                    boton.addEventListener('click', function() {
+                        botonesCategorias.forEach(b => {
+                            if (!b.classList.contains('boton-carrito')) {
+                                b.classList.remove('active');
+                            }
+                        });
+                        this.classList.add('active');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ryuden }} - Sobre Nosotros</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nosotros.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="inicio">
+        <h1 class="logo">{{ ryuden }}</h1>
+        <p class="tagline">Nuestra Historia y Filosofía</p>
+        <a href="{{ url_for('menu') }}" class="btn">Ver Menú</a>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('index') }}">Inicio</a></li>
+            <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+            <li><a href="{{ url_for('menu') }}">Menú</a></li>
+            <li><a href="{{ url_for('testimonios') }}">Testimonios</a></li>
+            <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+            <li><a href="{{ url_for('tienda') }}">Ordenar</a></li>
+            {% if session.username %}
+                <li><a href="{{ url_for('carrito') }}" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Carrito
+                </a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <div class="about-text-block">
+                    <p class="about-intro">NUESTRA HISTORIA</p>
+                    <h2 class="about-heading">De Chef Gourmet a Revolucionar la Comida Rápida</h2>
+                    <p class="about-description">{{ ryuden }} nació en 2019 con una visión revolucionaria: elevar la experiencia de la comida rápida a un nivel gourmet sin precedentes. Fundado por el chef Manuel Rodríguez, quien tras 15 años de experiencia en restaurantes de alta cocina en España y Francia, decidió desafiar las convenciones y combinar técnicas culinarias refinadas con el concepto de servicio rápido.</p>
+                    <p class="about-description">Lo que comenzó como un pequeño local con apenas 5 empleados, se ha convertido hoy en una cadena con 8 establecimientos que mantiene la misma pasión por la calidad y la innovación. En {{ nombre_restaurante }} no solo encontrarás rapidez, sino también ingredientes premium cuidadosamente seleccionados, preparaciones artesanales y recetas únicas que han conquistado a miles de clientes.</p>
+                    <a href="{{ url_for('menu') }}" class="btn">Descubre Nuestro Menú</a>
+                </div>
+                
+                <div class="about-image-block">
+                    <img src="https://media.istockphoto.com/id/1634442518/es/foto/feliz-panadero-en-uniforme-en-la-puerta-de-su-caf%C3%A9.jpg?s=612x612&w=0&k=20&c=QeGQ8dpbzkfbgnRPic4jzi5YEWlbiIKi1sr7GBzzutw=" alt="Chef Manuel Rodríguez" class="about-image">
+                </div>
+            </div>
+            
+            <div class="about-values">
+                <div class="value-item">
+                    <div class="value-icon"><i class="fas fa-seedling"></i></div>
+                    <h3 class="value-title">Ingredientes de Calidad</h3>
+                    <p>Trabajamos con proveedores locales para garantizar los ingredientes más frescos y de mejor calidad en cada uno de nuestros platos.</p>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="value-title">Innovación Constante</h3>
+                    <p>Nuestro equipo culinario se dedica a crear nuevas recetas y conceptos que sorprendan y deleiten a nuestros clientes.</p>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-icon"><i class="fas fa-recycle"></i></div>
+                    <h3 class="value-title">Compromiso Sostenible</h3>
+                    <p>Utilizamos empaques biodegradables y prácticas sostenibles para minimizar nuestro impacto ambiental.</p>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="value-title">Comunidad</h3>
+                    <p>Colaboramos activamente con iniciativas locales y creamos un ambiente inclusivo para nuestros clientes y empleados.</p>
+                </div>
+            </div>
+            
+            <div class="team-section">
+                <h2 class="section-title">Nuestro Equipo</h2>
+                <div class="team-container">
+                    <div class="team-member">
+                        <img src="https://media.istockphoto.com/id/1634442518/es/foto/feliz-panadero-en-uniforme-en-la-puerta-de-su-caf%C3%A9.jpg?s=612x612&w=0&k=20&c=QeGQ8dpbzkfbgnRPic4jzi5YEWlbiIKi1sr7GBzzutw=" alt="Manuel Rodríguez" class="team-photo">
+                        <h3 class="team-name">Manuel Rodríguez</h3>
+                        <p class="team-position">Fundador & Chef Ejecutivo</p>
+                        <p class="team-bio">Con 15 años de experiencia en restaurantes de alta cocina, Manuel es el visionario detrás del concepto {{ ryuden }}.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <img src="https://static8.depositphotos.com/1011643/1067/i/450/depositphotos_10674566-stock-photo-chef-decorating-dessert.jpg" alt="Carmen Alvarez" class="team-photo">
+                        <h3 class="team-name">Carmen Alvarez</h3>
+                        <p class="team-position">Chef de Desarrollo</p>
+                        <p class="team-bio">Carmen lidera nuestro equipo de innovación culinaria, creando nuevas recetas que mantienen nuestro menú fresco y emocionante.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1zBgfhwUbBqz8EE1q77LloCf8TCaETl23UA&s" alt="Javier Moreno" class="team-photo">
+                        <h3 class="team-name">Javier Moreno</h3>
+                        <p class="team-position">Director de Operaciones</p>
+                        <p class="team-bio">Javier se asegura de que la experiencia {{ ryuden }} sea consistentemente excepcional en todos nuestros locales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="mision-vision">
+        <div class="mission-container">
+            <div class="mission-item">
+                <h3><i class="fas fa-bullseye"></i> Nuestra Misión</h3>
+                <p>Revolucionar la industria de la comida rápida ofreciendo experiencias gastronómicas de alta calidad, accesibles para todos, utilizando ingredientes frescos y técnicas culinarias innovadoras.</p>
+            </div>
+            <div class="mission-item">
+                <h3><i class="fas fa-eye"></i> Nuestra Visión</h3>
+                <p>Ser reconocidos como el referente en comida rápida gourmet a nivel nacional, expandiendo nuestra presencia mientras mantenemos nuestros estándares de calidad y servicio excepcional.</p>
+            </div>
+            <div class="mission-item">
+                <h3><i class="fas fa-handshake"></i> Nuestros Valores</h3>
+                <p>Calidad, Innovación, Sostenibilidad, Comunidad y Pasión por la excelencia culinaria. Cada plato que servimos refleja estos valores fundamentales.</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="logo">{{ ryuden }}</div>
+            <div class="social-icons">
+                <a href="https://api.whatsapp.com/send?phone=573209405229"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p class="copyright">© 2025 {{ ryuden }}. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

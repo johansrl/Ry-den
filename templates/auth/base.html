@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ nombre_restaurante }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stylus.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header id="inicio">
+        <h1 class="logo">{{ nombre_restaurante }}</h1>
+        <p class="tagline">Comida Rápida con un Toque Gourmet</p>
+        
+        <div class="auth-buttons">
+            {% if session.username %}
+                <span class="welcome">Hola, {{ session.nombre_completo or session.username }}</span>
+                <a href="{{ url_for('carrito') }}" class="btn">Carrito</a>
+                {% if session.es_admin %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn">Admin</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn">Salir</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn">Iniciar Sesión</a>
+                <a href="{{ url_for('register') }}" class="btn">Registrarse</a>
+            {% endif %}
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('index') }}">Inicio</a></li>
+            <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+            <li><a href="{{ url_for('menu') }}">Menú</a></li>
+            <li><a href="{{ url_for('testimonios') }}">Testimonios</a></li>
+            <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+            <li><a href="{{ url_for('tienda') }}">Ordenar</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="logo">{{ nombre_restaurante }}</div>
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> Calle 57 B sur #66-64, Bogotá</p>
+                <p><i class="fas fa-phone"></i> +57 320-940-5229</p>
+                <p><i class="fas fa-envelope"></i> info@ryudenj.com</p>
+            </div>
+            <div class="social-icons">
+                <a href="https://api.whatsapp.com/send?phone=573209405229"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p class="copyright">© 2025 {{ nombre_restaurante }}. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    {% block scripts %}{% endblock %}
+    
+    <script>
+        // Auto-ocultar mensajes flash después de 5 segundos
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const flashMessages = document.querySelectorAll('.flash-message');
+                flashMessages.forEach(function(message) {
+                    message.style.opacity = '0';
+                    setTimeout(function() {
+                        message.style.display = 'none';
+                    }, 500);
+                });
+            }, 5000);
+        });
+    </script>
+    
+    <style>
+        .flash-message {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        .flash-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .flash-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .flash-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .flash-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .welcome {
+            color: white;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .contact-info {
+            margin: 20px 0;
+        }
+        
+        .contact-info p {
+            margin: 5px 0;
+        }
+    </style>
+</body>
+</html>

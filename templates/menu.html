@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - {{ ryuden }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">{{ ryuden }}</h1>
+        <p class="tagline">Menú Completo</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('index') }}">Inicio</a></li>
+            <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+            <li><a href="{{ url_for('menu') }}">Menú</a></li>
+            <li><a href="{{ url_for('testimonios') }}">Testimonios</a></li>
+            <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+            <li><a href="{{ url_for('tienda') }}">Ordenar</a></li>
+            {% if session.username %}
+                <li><a href="{{ url_for('carrito') }}" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Carrito
+                </a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    
+    <div class="main-content">
+        <div class="menu-intro">
+            <h1>Nuestra Carta</h1>
+            <p>Descubre nuestra selección de platos gourmet elaborados con ingredientes frescos y de la más alta calidad. En {{ nombre_restaurante }} elevamos la comida rápida a una experiencia gastronómica única.</p>
+        </div>
+        
+        {% for categoria, productos_categoria in categorias.items() %}
+        <section class="menu-section">
+            <h2 class="section-title">{{ categoria }}</h2>
+            <p class="section-description">
+                {% if categoria == 'entrantes' %}
+                Comienza tu experiencia con estas deliciosas opciones para compartir o disfrutar como aperitivo.
+                {% elif categoria == 'Hamburguesas' %}
+                Nuestras hamburguesas están elaboradas con carne 100% de ternera de primera calidad, alimentada con pasto y sin hormonas.
+                {% elif categoria == 'Bowls y Wraps' %}
+                Opciones frescas y nutritivas, perfectas para un almuerzo saludable sin renunciar al sabor.
+                {% elif categoria == 'Acompañamientos' %}
+                El complemento perfecto para tu comida principal.
+                {% elif categoria == 'Postres' %}
+                Dulces tentaciones para completar tu experiencia.
+                {% endif %}
+            </p>
+            
+            <div class="menu-grid">
+                {% for producto in productos_categoria %}
+                <div class="menu-item">
+                    <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-title">
+                            <h3 class="menu-name">{{ producto.nombre }}</h3>
+                            <span class="menu-price">${{ "%.0f"|format(producto.precio) }}</span>
+                        </div>
+                        <p class="menu-desc">{{ producto.descripcion }}</p>
+                        {% if producto.destacado %}
+                        <div class="menu-tags">
+                            <span class="menu-tag tag-popular">Destacado</span>
+                        </div>
+                        {% endif %}
+                        <a href="{{ url_for('tienda') }}" class="btn">
+                            <i class="fas fa-shopping-cart"></i> Ordenar
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+        
+        <div class="menu-footer">
+            <h3>¿Listo para ordenar?</h3>
+            <p>Visita nuestra tienda en línea para agregar productos a tu carrito y realizar tu pedido.</p>
+            <a href="{{ url_for('tienda') }}" class="btn btn-large">
+                <i class="fas fa-store"></i> Ir a la Tienda
+            </a>
+        </div>
+        
+        <div class="allergens">
+            <h3>Información de Alérgenos</h3>
+            <div class="allergens-grid">
+                <div class="allergen-item">
+                    <i class="fas fa-seedling"></i>
+                    <p><strong>Opciones Vegetarianas:</strong> Disponibles en varias categorías</p>
+                </div>
+                <div class="allergen-item">
+                    <i class="fas fa-leaf"></i>
+                    <p><strong>Opciones Veganas:</strong> Marcadas con etiqueta especial</p>
+                </div>
+                <div class="allergen-item">
+                    <i class="fas fa-bread-slice"></i>
+                    <p><strong>Sin Gluten:</strong> Consulta con nuestro personal</p>
+                </div>
+                <div class="allergen-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p><strong>Alérgenos:</strong> Informa al personal sobre alergias alimentarias</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-logo">{{ ryuden }}</div>
+        <div class="footer-info">
+            <p><i class="fas fa-map-marker-alt"></i> Calle 57 B sur #66-64, Bogotá</p>
+            <p><i class="fas fa-phone"></i> +57 320-940-52-29</p>
+        </div>
+        <div class="social-icons">
+            <a href="https://api.whatsapp.com/send?phone=573209405229"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p class="copyright">© 2025 {{ ryuden }}. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
